@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kafkapublisher.controller.MainController"
+            styleClass="root-pane">
+
+    <!-- Top Menu Bar -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="Clear Form" onAction="#handleClear"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit" fx:id="exitMenuItem"/>
+                </Menu>
+                <Menu text="Settings">
+                    <MenuItem text="Manage Environments" onAction="#handleManageEnvironments"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About" onAction="#handleAbout" fx:id="aboutMenuItem"/>
+                </Menu>
+            </MenuBar>
+
+            <!-- Toolbar -->
+            <ToolBar styleClass="main-toolbar">
+                <Label text="Environment:" styleClass="toolbar-label"/>
+                <ComboBox fx:id="environmentComboBox" prefWidth="200"/>
+                <Button text="Test Connection" onAction="#handleTestConnection" styleClass="secondary-button"/>
+                <Separator orientation="VERTICAL"/>
+                <Label text="Template:" styleClass="toolbar-label"/>
+                <ComboBox fx:id="templateComboBox" prefWidth="200" promptText="Load template..."/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ProgressIndicator fx:id="progressIndicator" visible="false" prefWidth="20" prefHeight="20"/>
+                <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <SplitPane dividerPositions="0.65" orientation="HORIZONTAL">
+            <!-- Left: Message Builder -->
+            <VBox spacing="15" styleClass="message-builder">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+
+                <!-- Topic Section -->
+                <VBox spacing="5">
+                    <Label text="Topic Name *" styleClass="field-label"/>
+                    <TextField fx:id="topicTextField" promptText="Enter Kafka topic name"/>
+                </VBox>
+
+                <!-- Key Section -->
+                <VBox spacing="5">
+                    <Label text="Message Key (Optional)" styleClass="field-label"/>
+                    <TextField fx:id="keyTextField" promptText="Enter message key for partitioning"/>
+                </VBox>
+
+                <!-- Payload Section -->
+                <VBox spacing="5" VBox.vgrow="ALWAYS">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Payload *" styleClass="field-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Validate JSON" onAction="#handleValidateJson" styleClass="small-button"/>
+                        <Button text="Format JSON" onAction="#handleFormatJson" styleClass="small-button"/>
+                    </HBox>
+                    <TextArea fx:id="payloadTextArea"
+                              promptText="Enter message payload (JSON or plain text)"
+                              VBox.vgrow="ALWAYS"
+                              wrapText="true"
+                              styleClass="payload-editor"/>
+                </VBox>
+
+                <!-- Headers Section -->
+                <VBox spacing="5" prefHeight="150">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Headers (Optional)" styleClass="field-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="addHeaderButton" text="+ Add" onAction="#handleAddHeader" styleClass="small-button"/>
+                        <Button fx:id="removeHeaderButton" text="- Remove" onAction="#handleRemoveHeader" styleClass="small-button"/>
+                    </HBox>
+                    <TableView fx:id="headersTableView" VBox.vgrow="ALWAYS" editable="true">
+                        <columns>
+                            <TableColumn fx:id="headerKeyColumn" text="Key" prefWidth="200"/>
+                            <TableColumn fx:id="headerValueColumn" text="Value" prefWidth="300"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No headers. Click '+ Add' to add headers."/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+                <!-- Action Buttons -->
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button fx:id="saveTemplateButton" text="Save as Template" onAction="#handleSaveTemplate" styleClass="secondary-button"/>
+                    <Button fx:id="clearButton" text="Clear" onAction="#handleClear" styleClass="secondary-button"/>
+                    <Button fx:id="publishButton" text="Publish Message" onAction="#handlePublish" styleClass="primary-button" prefWidth="150"/>
+                </HBox>
+            </VBox>
+
+            <!-- Right: History Panel -->
+            <VBox spacing="10" styleClass="history-panel">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Message History" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Clear History" onAction="#handleClearHistory" styleClass="small-button"/>
+                </HBox>
+
+                <Label text="Double-click to reload a message" styleClass="hint-label"/>
+
+                <TableView fx:id="historyTableView" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="historyTimeColumn" text="Time" prefWidth="130"/>
+                        <TableColumn fx:id="historyTopicColumn" text="Topic" prefWidth="120"/>
+                        <TableColumn fx:id="historyStatusColumn" text="Status" prefWidth="70"/>
+                        <TableColumn fx:id="historyEnvColumn" text="Env" prefWidth="80"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No messages sent yet"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- Bottom Status Bar -->
+    <bottom>
+        <HBox styleClass="status-bar" spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+            <Label text="Kafka Publisher v1.0.0"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="connectionStatusLabel" text=""/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: kafka-publisher
+  main:
+    # Allow bean definition overriding for JavaFX integration
+    allow-bean-definition-overriding: true
+    # Don't start web server
+    web-application-type: none
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.kafkapublisher: DEBUG
+    org.apache.kafka: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ${user.home}/.kafka-publisher/logs/app.log
+
+# Application settings
+app:
+  history:
+    max-size: 100
+  producer:
+    timeout-seconds: 30
